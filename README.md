@@ -37,6 +37,20 @@ Make sure to replace `$version` or `${version}` with the desired version of the 
     mainEitriMachine.modules.register(GeolocationModule())
 ```
 
+## Precise Location Permission (Optional)
+
+The module's manifest declares both `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION`. Google Play requires a Play Console declaration to keep `ACCESS_FINE_LOCATION`, so apps that only need approximate location can strip it in their `AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+</manifest>
+```
+
+Without it, `precise` permission requests prompt only for approximate location and resolve to `LIMITED` with `precision: "approximate"`, and a warning is logged under the `EitriGeolocation` tag. `getCurrentLocation()` works with approximate permission. `upgradeToBackgroundPermission()` still requires precise location.
+
 ## Background Location Permission (Optional)
 
 If your app needs to access location when running in the background, you must add the background location permission to your app's `AndroidManifest.xml`:
